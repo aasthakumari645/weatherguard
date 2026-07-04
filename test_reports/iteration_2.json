@@ -1,0 +1,25 @@
+{
+  "summary": "Iteration 2 testing complete. Validated (1) real OAuth env vars now surface via /auth/providers (google:true, github:true), (2) /auth/google and /auth/github return 302 with correct client_id + redirect_uri to accounts.google.com and github.com respectively, (3) approve/reject/set-status all still return 200/201 with updated user JSON even when user has a fake telegramChatId (best-effort Telegram notify swallows errors), (4) full iteration-1 regression: dev login, request-access, regenerate code, admin stats/users/pending/weather/alerts logs/run-now all still pass. Frontend SignIn page no longer shows 'DEMO' badges or 'OAuth apps not registered' line; clicking Continue with Google navigates browser to accounts.google.com; clicking Continue with GitHub navigates to github.com/login (which chains to /login/oauth/authorize with correct client_id + redirect_uri). No dev-email form appears anymore. Admin dashboard loads correctly with all tabs & counters.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "NON-BLOCKING (external config): Google Cloud Console for client_id 365508766800-r383n7pk13tetnlqopfk7bc73k7jdo9o must have 'https://guard-alert-portal.preview.emergentagent.com/api/auth/google/callback' added to Authorised redirect URIs. Currently Google returns redirect_uri_mismatch after the consent-screen redirect. Code is correct; the OAuth app config needs the URI whitelisted. GitHub OAuth app is correctly configured (login page loaded with 'to continue to Weathery')."
+  ],
+  "critical_code_review_comments": [
+    "notifyStatusChange in admin.controller.ts correctly wraps Telegram send in try/catch (best-effort) — verified via fake chatId '99999999999' where the send call fails internally but API returns 200 with updated user.",
+    "GET /api/auth/providers returns correct provider flags reflecting env presence — verified.",
+    "OAuth strategies read env at construction; env is populated correctly. Backend restart already picked them up."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "100%"},
+  "test_credentials": "Admin dev login: aasthabitcse25@gmail.com (any name, any provider) — still enabled via AUTH_DEV_LOGIN_ENABLED=true.",
+  "seed_data_creation": "Created ~5 disposable test users (test_tg_*, test_noch_*, test_op_*, test_rej_*) via /auth/dev/login and injected fake telegramChatId='99999999999' via direct pymongo write for 3 of them to exercise the notify path.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests at /app/backend/tests/backend_test.py cover: health, providers (now expects google:true/github:true), Google & GitHub 302 redirect assertions, dev auth, admin CRUD, approve/reject/set-status with fake telegramChatId. Run: pytest /app/backend/tests/backend_test.py -v. Google OAuth redirect_uri_mismatch is an external Google Cloud Console config issue, not a code bug — do not attempt to fix in code."
+}

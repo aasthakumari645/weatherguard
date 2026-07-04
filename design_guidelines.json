@@ -1,0 +1,116 @@
+{
+  "project_name": "WeatherGuard Admin",
+  "theme_and_archetype": {
+    "theme": "dark",
+    "archetype": "Elevated Atmospheric Dark (Luxury / High-End Intelligence Hybrid)",
+    "description": "Secure, invite-only, and premium. The UI must feel like a high-end aviation console or a restricted government meteorological terminal. It employs deep stormy slates, high-contrast stark elements, tactical monospace typography, and zero generic SaaS aesthetics. Absolutely no purple, violet, or teal."
+  },
+  "colors": {
+    "background": "#090A0F",
+    "surface_main": "#12141D",
+    "surface_hover": "#1C1F2B",
+    "border_subtle": "rgba(255, 255, 255, 0.08)",
+    "border_strong": "rgba(255, 255, 255, 0.15)",
+    "primary_accent": "#FBBF24",
+    "primary_accent_hover": "#F59E0B",
+    "text_on_primary": "#000000",
+    "secondary_accent": "#FFFFFF",
+    "text_on_secondary": "#090A0F",
+    "status_approve": "#10B981",
+    "status_reject": "#EF4444",
+    "text_primary": "#F8FAFC",
+    "text_muted": "#94A3B8"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Cabinet Grotesk, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "rules": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter text-white",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight text-white",
+      "h3": "text-lg sm:text-xl font-semibold tracking-tight text-white",
+      "body": "text-base leading-relaxed text-[#94A3B8]",
+      "labels": "text-xs font-semibold tracking-[0.2em] uppercase text-[#94A3B8]",
+      "data": "font-mono text-sm tracking-tight text-white"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "High density for the admin dashboard (Control Room grid), generous dramatic spacing for the public auth/request pages.",
+    "border_radius": "rounded-sm (2px to 4px maximum) - sharp and tactical, avoid bubbly rounded-xl completely.",
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4",
+    "auth_layout": "Flex center, min-h-screen, with a max-w-md w-full container for the auth card."
+  },
+  "surface_strategies": {
+    "public_auth_cards": {
+      "style": "Glassmorphism (The 'Crystal' Variant)",
+      "classes": "bg-[#090A0F]/60 backdrop-blur-2xl border border-white/10 shadow-2xl"
+    },
+    "admin_dashboard_cards": {
+      "style": "Grid Borders / Technical Solid",
+      "classes": "bg-[#12141D] border border-white/10 rounded-sm shadow-none"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FBBF24] text-black font-semibold rounded-sm hover:bg-[#F59E0B] transition-colors focus:ring-2 focus:ring-[#FBBF24] focus:ring-offset-2 focus:ring-offset-[#090A0F]",
+      "secondary": "bg-white text-black font-medium rounded-sm hover:bg-gray-200 transition-colors",
+      "outline": "bg-transparent border border-white/20 text-white rounded-sm hover:bg-white/5 transition-colors",
+      "destructive": "bg-transparent border border-[#EF4444]/50 text-[#EF4444] rounded-sm hover:bg-[#EF4444]/10 transition-colors"
+    },
+    "inputs": {
+      "default": "bg-[#090A0F] border border-white/15 text-white rounded-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] transition-all placeholder:text-gray-600"
+    },
+    "tables": {
+      "container": "border border-white/10 rounded-sm overflow-hidden bg-[#12141D]",
+      "header": "bg-[#090A0F] border-b border-white/10 text-xs font-semibold tracking-[0.2em] uppercase text-[#94A3B8]",
+      "row": "border-b border-white/5 hover:bg-white/5 transition-colors text-sm",
+      "cell": "py-3 px-4 font-body"
+    },
+    "badges": {
+      "pending": "bg-[#FBBF24]/10 text-[#FBBF24] border border-[#FBBF24]/20 font-mono text-xs px-2 py-1",
+      "approved": "bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 font-mono text-xs px-2 py-1",
+      "rejected": "bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/20 font-mono text-xs px-2 py-1"
+    }
+  },
+  "pages": {
+    "public_auth_flow": {
+      "description": "Sign-in, Request Access, and Pending Status screens.",
+      "background": "Use 'stormy_night_bg' from media layer, heavily darkened with bg-black/70 overlay to ensure contrast.",
+      "request_access_form": "Requires City input and Reason textarea. Submit uses primary button.",
+      "pending_status_screen": "Displays a unique Telegram code in a massive font-mono text block (e.g., text-4xl). Must include a 'Copy Code' button and an 'Open Telegram' deep-link button."
+    },
+    "admin_dashboard": {
+      "description": "The command center. No background image, pure #090A0F solid background.",
+      "layout": "Sidebar navigation (very slim or icons only) + Main content area.",
+      "stats_cards": "4 columns. Display: Pending Requests, Approved Users, Alerts Sent, Active Links. Use JetBrains Mono for the stat numbers.",
+      "pending_requests_section": "Prominent table with 'Approve' (Phosphor Green text/icon) and 'Reject' (Signal Red text/icon) actions.",
+      "weather_preview_card": "A specialized modal or side-panel when clicking a user. Uses 'abstract_weather_radar' as a subtle background texture (opacity-20) behind the weather data."
+    }
+  },
+  "media": {
+    "stormy_night_bg": {
+      "url": "https://images.unsplash.com/photo-1599806112354-67f8b5425a06?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxkYXJrJTIwc3Rvcm15JTIwY2xvdWRzJTIwbmlnaHR8ZW58MHx8fHwxNzgzMTY2ODI3fDA&ixlib=rb-4.1.0&q=85",
+      "usage": "Full viewport background for the public-facing Auth, Request, and Pending pages. MUST have a black overlay to preserve readability."
+    },
+    "abstract_weather_radar": {
+      "url": "https://images.unsplash.com/photo-1578309876267-d2205176bafd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHx3ZWF0aGVyJTIwcmFkYXIlMjBtYXAlMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODMxNjY4Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "usage": "Use as a background-blend-mode or low-opacity (10-20%) texture inside the 'Weather Preview Card' for users to give it a meteorological feel."
+    }
+  },
+  "interactions_and_motion": {
+    "buttons": "Subtle scale down on active state (transform: scale(0.98)).",
+    "page_transition": "Fade in with a slight upward translation (framer-motion: initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}).",
+    "glass_panels": "Apply backdrop-saturate-150 alongside backdrop-blur to keep underlying colors rich but diffused."
+  },
+  "testing_and_accessibility": {
+    "data_testids": {
+      "auth": ["login-google-btn", "login-github-btn"],
+      "request_access": ["request-city-input", "request-reason-input", "request-submit-btn"],
+      "pending_status": ["telegram-code-display", "copy-code-btn", "open-telegram-btn"],
+      "admin_dashboard": ["nav-dashboard-link", "nav-users-link", "stat-pending-count", "table-pending-requests", "approve-user-btn-{id}", "reject-user-btn-{id}", "view-weather-btn-{id}"]
+    },
+    "contrast": "All text over background images must meet 4.5:1 ratio, achieved via the strict bg-black/70 overlay. Focus states must clearly ring with the Warning Yellow color."
+  }
+}
